@@ -1,5 +1,21 @@
 // Pixel sprites, the hero cartoon and the copy-email button.
 // Dialogue: search for say('...'). Jump one-liners: the `lines` array. Sprite colours: C.
+
+// ===== SOCIAL LINKS: put your address between the quotes. An empty '' shows a "coming soon" note. =====
+const SOCIAL=[
+ {name:'LinkedIn', icon:'brief',url:'https://www.linkedin.com/in/malak-mounir-95149122a'},
+ {name:'Email',    icon:'mail', url:'mailto:malakmounir475@gmail.com'},
+ {name:'GitHub',   icon:'code', url:'https://github.com/malakmounir-pm'},
+ {name:'Instagram',icon:'cam',  url:''},
+ {name:'X',        icon:'chat', url:''},
+ {name:'Medium',   icon:'quill',url:''},
+];
+// Words the title types out, one after another
+const ROLES=['Senior Product Manager','AI and B2B SaaS product lead','Venture builder','Part-time frog negotiator'];
+
+document.querySelectorAll('[data-social]').forEach(ul=>SOCIAL.forEach(s=>{const li=document.createElement('li'),e=document.createElement(s.url?'a':'button'),k=document.createElement('canvas'),n=document.createElement('span');
+ if(s.url){e.href=s.url}else{e.type='button';e.dataset.soon=s.name}
+ e.title=s.name;k.className='px';k.dataset.s=s.icon;k.setAttribute('aria-hidden','true');n.textContent=s.name;e.append(k,n);li.append(e);ul.append(li)}));
 const $=i=>document.getElementById(i);
 // Sprites: one letter per pixel, colours in C, "." is empty
 const C={g:'#ffcf4a',G:'#e09a1f',r:'#e8367f',s:'#b9cf9f',d:'#8fac78',f:'#ffdcc4',e:'#3d1740',b:'#ff9fae',m:'#c8415a',p:'#ff7fb0',q:'#d94f8b',w:'#ffffff',t:'#2f7f8a',T:'#1f5a66',a:'#6cc06a',c:'#d5f0b0',A:'#3f8f4c',k:'#3d1740',v:'#a56bc4',l:'#fff2b8'};
@@ -8,13 +24,24 @@ crown:['r.....r.....r','g.....g.....g','gg...ggg...gg','ggg.ggggg.ggg','gggggggg
 princess:['....g..g..g','....gggrggg','....ggggggG','...sssssssss','..sssssssssss','..sssfffffssd','..ssfffffffsd','..sffefffefsd','..sffefffefsd','..sfbffmffbsd','..ssfffffffsd','...sssssssdd','....sssssdd','...ppssssdqq','..pppssssdpqq','..fppggggGpqf','....ppppppq','...ppppppppq','..ppwppppwpqq','..pppppppppqq','.ppppwppppwpqq','.pppppppppppqq','ppwppppwppppwqq','wwwwwwwwwwwwwww'],
 frog:['...g.g.g','...ggggg','.aaa...aaa','.awea.awea','.aaaaaaaaa','aaaaaaaaaaa','aammmmmmmaa','aabcccccbaA','.accccccca','.aacccccaA','aaa.aaa.aaA'],
 key:['...gggg','..g....g','.g..rr..g','.g..rr..g','..g....g','...gggg','....gG','....gG','....gggg','....gG','....ggg','....gG'],
-lamp:['.....gg','....g..g','.....gg','...tttttt','..tTTTTTTt','..glllllg','..gllwllg','..glwwwlg','..gllwllg','..glllllg','...tttttt','....gggg'],
+lamp:['.....gg','....g..g','.....gg','...tttttt','..tTTTTTTt','..glllllg','..glllllg','..gllrllg','..glrprlg','..glllllg','...tttttt','....gggg'],
 glass:['.........gg','........glg','.......ggllg','......Gggg','.....ppGg','....pppq','...GGpq','..vvGG','.vvvv','kvvv','.kk'],
 shield:['pppppqqqqq','pggggggggq','pg.pppp.gq','pgppkkppgq','pgpkppkpgq','pgkkkkkkgq','pgkkggkkgq','pgkkggkkgq','.pgkkkkgq','..pggggq','...ppqq','....pq'],
 heart:['..rr...rr','.rrrr.rrrr','rrwrrrrrrrr','rwrrrrrrrrr','rrrrrrrrrrr','.rrrrrrrrr','..rrrrrrr','...rrrrr','....rrr','.....r']};
 for(const k in S)if(S[k].some(x=>x.includes('.')&&k==='shield'))S[k]=S[k].map(x=>x.replace(/(?<=g)\.|\.(?=g)/g,'g'));
 const W0=a=>Math.max(...a.map(x=>x.length));
 const bake=(a,flip)=>{const c=document.createElement('canvas'),w=W0(a);c.width=w;c.height=a.length;const x=c.getContext('2d');a.forEach((l,j)=>[...l].forEach((ch,i)=>{if(C[ch]){x.fillStyle=C[ch];x.fillRect(flip?w-1-i:i,j,1,1)}}));return c};
+Object.assign(S,{head:S.princess.slice(0,13).map(l=>l.slice(2)),
+brief:['....kkkkk','....k...k','GGGGGGGGGGGGG','GgggggggggggG','GgggggggggggG','GGGGGGrGGGGGG','GgggggrgggggG','GgggggggggggG','GGGGGGGGGGGGG'],
+mail:['rrrrrrrrrrrrr','rrwwwwwwwwwrr','rwrwwwwwwwrwr','rwwrwwwwwrwwr','rwwwrrwrrwwwr','rwwwwwrwwwwwr','rwwwwwwwwwwwr','rwwwwwwwwwwwr','rrrrrrrrrrrrr'],
+code:['...vv....r...vv','..vv....rr....vv','.vv.....r......vv','vv.....rr.......vv','.vv....r.......vv','..vv..rr......vv','...vv.r......vv'].map(l=>l.replace('......vv','...vv').replace('.....vv','...vv')),
+cam:['...qqqq','ppppppppppppp','pppppkkkpppgp','ppppkwwwkpppp','pppkwtttwkppp','pppkwtttwkppp','pppkwtttwkppp','ppppkwwwkpppp','pppppkkkppppp','qqqqqqqqqqqqq'],
+chat:['.ttttttttttt','ttttttttttttt','ttwwttwwttwwt','ttwwttwwttwwt','ttttttttttttt','.ttttttttttt','..tttt','..ttt','..t'],
+quill:['.........ppp','.......ppppp','......pppqpp','.....pppqpp','....pppqppp','...pppqppp','...ppqppp','..kkqpp','..kk','.kk','.k'],
+scroll:['GGGGGGGGGGGG','GllllllllllG','.llrrrrrrll','.llllllllll','.lltttttlll','.llllllllll','.llvvvvvvll','.llllllllll','GllllllllllG','GGGGGGGGGGGG'],
+wand:['........g','.......ggg','.....ggggggg','......ggggg','......gg.gg','.....pp','....pp','...pp','..pp','.pp','.p'],
+rocket:['.....r','....rrr','...wwwww','...wtttw','...wtttw','...wwwww','..rwwwwwr','.rrwwwwwrr','.r..ggg..r','....gGg','.....g'],
+trophy:['..gggggggg','g.gggggggG.g','g.gwggggGG.g','.gggwgggGGg','..gggggGG','...ggggG','.....gG','.....gG','...vvvvv','..vvvvvvv']});
 document.querySelectorAll('canvas[data-s]').forEach(c=>{const b=bake(S[c.dataset.s]);c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0)});
 const P=bake(S.princess),PL=bake(S.princess,1),HEAD=3,F=bake(S.frog,1);
 
@@ -80,7 +107,7 @@ function draw(){const t=T%LOOP,g=GY+11,cx=Math.max(78,Math.round(W*.42)),dx=W-60
 let acc=0;function tick(ms){const s=Math.min(.1,(ms-last)/1000||0);last=ms;acc+=s;if(on&&seen&&acc>1/24){T+=acc;now+=acc;acc=0;draw()}else if(!on||!seen)acc=0;requestAnimationFrame(tick)}
 const lines=['Ship it!','User research first!','My crown is agile.','No scope creep in my kingdom.','Happily ever after launch.'];let li=0;
 const doJump=()=>{const t=T%LOOP;if(t>21)T+=LOOP-t+.6;if(!on)setOn(true);if(now-jump>.7){jump=now;quip=lines[li++%lines.length]}};
-const setOn=v=>{on=v;$('pause').textContent=v?'Pause':'Play'};
+const setOn=v=>{on=v;document.body.classList.toggle('still',!v);$('pause').textContent=v?'Pause':'Play'};
 $('hop').addEventListener('click',doJump);cv.addEventListener('click',doJump);$('pause').addEventListener('click',()=>setOn(!on));
 if(calm.matches)T=7.5;setOn(on);
 const ro1=new ResizeObserver(()=>{if(cv.clientWidth)build()});ro1.observe($('stage'));
@@ -88,4 +115,23 @@ const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(cv);
 const mo=new MutationObserver(build);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});dk.addEventListener('change',build);
 build();requestAnimationFrame(tick);
 const b=$('copy'),sit=$('sit');sit.addEventListener('animationend',()=>sit.classList.remove('go'));
-b.addEventListener('click',async()=>{sit.classList.add('go');try{await navigator.clipboard.writeText('malakmounir475@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address above to copy'}setTimeout(()=>b.textContent='Copy email',2500)});
+b.addEventListener('click',async()=>{sit.classList.add('go');boom(b,'heart');try{await navigator.clipboard.writeText('malakmounir475@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address above to copy'}setTimeout(()=>b.textContent='Copy email',2500)});
+
+// ===== Extras: sparkles, treasure, typing title, progress walker, "coming soon" notes =====
+const fx=$('fx'),fc=fx.getContext('2d'),FZ=3;let bits=[],busy=false;
+const size=()=>{fx.width=Math.ceil(innerWidth/FZ);fx.height=Math.ceil(innerHeight/FZ)};size();
+const step=()=>{fc.clearRect(0,0,fx.width,fx.height);bits=bits.filter(p=>(p.life-=.016)>0);
+ for(const p of bits){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;const a=p.x|0,d=p.y|0;fc.fillStyle=p.c;
+  if(p.k==='coin'){const w=[4,3,1,3][(p.life*12|0)%4];fc.fillRect(a-(w>>1),d-2,w,5);fc.fillStyle='#e09a1f';fc.fillRect(a-(w>>1)+w-1,d-1,1,4)}
+  else if(p.k==='heart'){fc.fillRect(a-2,d,2,2);fc.fillRect(a+1,d,2,2);fc.fillRect(a-2,d+1,5,2);fc.fillRect(a-1,d+3,3,1);fc.fillRect(a,d+4,1,1)}
+  else{const r=p.life>.35?1:0;fc.fillRect(a-r,d,1+r*2,1);fc.fillRect(a,d-r,1,1+r*2)}}
+ if(bits.length)requestAnimationFrame(step);else busy=false};
+const emit=(a,d,k,n,pow)=>{if(!on)return;for(let i=0;i<n&&bits.length<260;i++){const v=Math.random()*pow,q=-Math.PI/2+(Math.random()-.5)*2.2;bits.push({k,x:a/FZ,y:d/FZ,vx:Math.cos(q)*v,vy:Math.sin(q)*v,g:k==='star'?.01:.09,life:k==='star'?.6:1.5,c:k==='coin'?'#ffcf4a':['#ffcf4a','#e8367f','#ff7fb0','#a56bc4'][Math.random()*4|0]})}if(!busy){busy=true;requestAnimationFrame(step)}};
+const boom=(e,k)=>{const r=e.getBoundingClientRect();emit(r.left+r.width/2,r.top+r.height/2,k,46,4.4)};
+let lx=0,ly=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&Math.hypot(e.clientX-lx,e.clientY-ly)>26){lx=e.clientX;ly=e.clientY;emit(lx,ly+8,'star',1,.4)}},{passive:true});
+$('coins').addEventListener('click',()=>{boom($('coins'),'coin');if(on){$('loot').classList.add('shake')}});$('loot').addEventListener('animationend',()=>$('loot').classList.remove('shake'));
+let hideT;const toast=$('toast');document.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(!s)return;toast.replaceChildren(bake(S.frog),document.createTextNode(`Ribbit! ${s.dataset.soon} is coming soon.`));toast.firstChild.className='px';toast.classList.remove('on');void toast.offsetWidth;toast.classList.add('on');clearTimeout(hideT);hideT=setTimeout(()=>toast.classList.remove('on'),2600)});
+const walk=()=>{const d=document.documentElement,k=Math.min(1,scrollY/Math.max(1,d.scrollHeight-innerHeight)),w=$('walker');$('xp').style.width=k*100+'%';w.style.transform=`translate(${k*(d.clientWidth-30)}px,${on&&(scrollY/40|0)%2?-3:0}px)`};
+addEventListener('scroll',walk,{passive:true});addEventListener('resize',()=>{size();walk()});walk();
+const hero=new IntersectionObserver(e=>$('rail').classList.toggle('on',!e[0].isIntersecting));hero.observe($('top'));
+const ty=$('type');let ri=0,ci=ROLES[0].length,dir=0,wait=26;setInterval(()=>{if(!on||!seen&&dir===0)return;if(dir===0){if(--wait<0)dir=-1;return}ci+=dir;ty.textContent=ROLES[ri].slice(0,ci);if(ci<=0){ri=(ri+1)%ROLES.length;dir=1}else if(dir>0&&ci>=ROLES[ri].length){dir=0;wait=26}},70);

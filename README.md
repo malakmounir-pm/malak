@@ -10,8 +10,13 @@ Personal website of Malak Mounir, Senior Product Manager. Plain HTML, CSS and Ja
 | `style.css` | Colours (the `:root` block at the top), fonts and layout |
 | `script.js` | The pixel cartoon, its dialogue and the sprites |
 | `portrait.jpg` | Photo. Replace it with a file of the same name |
+| `share.png` | Picture shown when the link is shared |
 | `favicon.png` | Browser tab icon |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+
+## Social links
+
+Open `script.js` and find `SOCIAL` at the top. Paste an address between the quotes, for example `url:'https://instagram.com/yourname'`. An empty `''` shows a friendly "coming soon" note. Delete a line to remove that link. The hero, side bar and footer all update together.
 
 ## Edit
 
