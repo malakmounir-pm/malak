@@ -6,9 +6,10 @@ const SOCIAL=[
  {name:'LinkedIn', icon:'brief',url:'https://www.linkedin.com/in/malak-mounir-95149122a'},
  {name:'Email',    icon:'mail', url:'mailto:malakmounir475@gmail.com'},
  {name:'GitHub',   icon:'code', url:'https://github.com/malakmounir-pm'},
- {name:'Instagram',icon:'cam',  url:''},
- {name:'X',        icon:'chat', url:''},
- {name:'Medium',   icon:'quill',url:''},
+ {name:'Instagram',icon:'cam',  url:'https://www.instagram.com/mounir1556'},
+ {name:'X',        icon:'chat', url:'https://x.com/malakmounir475'},
+ {name:'Medium',   icon:'quill',url:'https://medium.com/@malakmounir475'},
+ {name:'Facebook', icon:'pals', url:'https://www.facebook.com/share/1fKH12CBeE/'},
 ];
 // Words the title types out, one after another
 const ROLES=['Senior Product Manager','AI and B2B SaaS product lead','Venture builder','Part-time frog negotiator'];
@@ -33,6 +34,7 @@ const W0=a=>Math.max(...a.map(x=>x.length));
 const bake=(a,flip)=>{const c=document.createElement('canvas'),w=W0(a);c.width=w;c.height=a.length;const x=c.getContext('2d');a.forEach((l,j)=>[...l].forEach((ch,i)=>{if(C[ch]){x.fillStyle=C[ch];x.fillRect(flip?w-1-i:i,j,1,1)}}));return c};
 Object.assign(S,{head:S.princess.slice(0,13).map(l=>l.slice(2)),
 brief:['....kkkkk','....k...k','GGGGGGGGGGGGG','GgggggggggggG','GgggggggggggG','GGGGGGrGGGGGG','GgggggrgggggG','GgggggggggggG','GGGGGGGGGGGGG'],
+pals:['...vv.....rr','..vvvv...rrrr','..vvvv...rrrr','...vv.....rr','.............','.vvvvvv.rrrrrr','vvvvvvvvrrrrrrr','vvvvvvvvrrrrrrr','vvvvvvvvrrrrrrr'],
 mail:['rrrrrrrrrrrrr','rrwwwwwwwwwrr','rwrwwwwwwwrwr','rwwrwwwwwrwwr','rwwwrrwrrwwwr','rwwwwwrwwwwwr','rwwwwwwwwwwwr','rwwwwwwwwwwwr','rrrrrrrrrrrrr'],
 code:['...vv....r...vv','..vv....rr....vv','.vv.....r......vv','vv.....rr.......vv','.vv....r.......vv','..vv..rr......vv','...vv.r......vv'].map(l=>l.replace('......vv','...vv').replace('.....vv','...vv')),
 cam:['...qqqq','ppppppppppppp','pppppkkkpppgp','ppppkwwwkpppp','pppkwtttwkppp','pppkwtttwkppp','pppkwtttwkppp','ppppkwwwkpppp','pppppkkkppppp','qqqqqqqqqqqqq'],
